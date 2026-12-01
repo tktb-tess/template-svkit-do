@@ -3,14 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "deploy": "wrangler deploy",
+    "dry-run": "wrangler deploy --dry-run --outdir dist",
     "dev": "wrangler dev",
-    "start": "wrangler dev",
     "tgen": "wrangler types"
   },
   "devDependencies": {
-    "@types/node": "^26.0.11",
-    "typescript": "^6.0.0",
-    "wrangler": "^4.160.0"
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.169.0"
   }
 }
