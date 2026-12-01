@@ -1,0 +1,19 @@
+{
+  "name": "svkit-do-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "frontend": "pnpm -F frontend",
+    "backend": "pnpm -F backend",
+    "tgen": "pnpm backend tgen && pnpm frontend tgen"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.23.0"
+}

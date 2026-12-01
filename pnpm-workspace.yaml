@@ -1,0 +1,11 @@
+minimumReleaseAge: 4320
+
+packages:
+  - 'packages/*'
+
+allowBuilds:
+  workerd: true
+  esbuild: true
+  sharp: true
+
+engineStrict: true
