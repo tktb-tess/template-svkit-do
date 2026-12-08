@@ -4,16 +4,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "frontend": "pnpm -F frontend",
-    "backend": "pnpm -F backend",
-    "tgen": "pnpm backend tgen && pnpm frontend tgen"
+    "svkit": "pnpm -F template-svkit",
+    "do": "pnpm -F template-do",
+    "tgen": "pnpm do tgen && pnpm svkit tgen"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.23.0",
+      "version": "12.26.0",
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.26.0",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.171.0"
+  }
 }

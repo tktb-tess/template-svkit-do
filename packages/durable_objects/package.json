@@ -1,15 +1,10 @@
 {
-  "name": "backend",
+  "name": "template-do",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dry-run": "wrangler deploy --dry-run --outdir dist",
     "dev": "wrangler dev",
     "tgen": "wrangler types"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.11",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.169.0"
   }
 }

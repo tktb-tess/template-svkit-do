@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "es2024",
     "lib": ["ES2024"],
+    "types": ["./worker-configuration.d.ts", "node"],
     "jsx": "react-jsx",
     "module": "esnext",
     "moduleResolution": "bundler",
@@ -19,9 +20,9 @@
     "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
-
-    "types": ["./worker-configuration.d.ts", "node"]
-  }
+    "exactOptionalPropertyTypes": true,
+    "noPropertyAccessFromIndexSignature": true
+  },
+  "include": ["src"]
 }
