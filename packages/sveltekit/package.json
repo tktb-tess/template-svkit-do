@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "imports": {
-    "#lib": "./src/lib/index.js",
-    "#lib/*": "./src/lib/*"
+    "#lib/*": "./src/lib/*",
+    "#style/*": "./src/styles/*"
   },
   "scripts": {
     "dev": "vite dev",
@@ -21,7 +21,6 @@
   "devDependencies": {
     "@sveltejs/adapter-cloudflare": "^9.0.1",
     "@sveltejs/kit": "^3.4.1",
-    "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@types/node": "^26.6.11",
     "svelte": "^5.59.2",
     "svelte-check": "^4.7.8",
