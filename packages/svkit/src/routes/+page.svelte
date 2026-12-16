@@ -2,4 +2,4 @@
   const { data } = $props();
 </script>
 
-<pre>{data.greeting}</pre>
+<pre>{data.message}</pre>

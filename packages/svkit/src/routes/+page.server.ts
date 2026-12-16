@@ -6,8 +6,7 @@ export const ssr = true;
 
 export const load: PageServerLoad = async (_ev) => {
   const stub = env.MEIN_DO.getByName('foo');
-  const resp = await stub.greet();
-  const greeting = await resp.text();
+  const { message } = await stub.greet();
 
-  return { greeting };
+  return { message };
 };

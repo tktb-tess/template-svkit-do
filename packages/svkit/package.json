@@ -19,13 +19,14 @@
   },
   "devDependencies": {
     "@sveltejs/adapter-cloudflare": "^10.0.0",
-    "@sveltejs/kit": "^3.2.0",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/node": "catalog:",
     "cf": "catalog:",
-    "svelte": "^5.57.3",
-    "svelte-check": "^4.7.8",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
     "typescript": "catalog:",
+    "valibot": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   }
