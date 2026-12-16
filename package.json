@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "type": "module",
   "private": true,
-  "scripts": {},
+  "scripts": {
+    "do": "pnpm -F do",
+    "svkit": "pnpm -F svkit"
+  },
+  "packageManager": "pnpm@12.29.0",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -11,8 +15,9 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.29.0",
   "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   }
