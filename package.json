@@ -1,0 +1,19 @@
+{
+  "name": "svkit-do-template",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {},
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0",
+  "devDependencies": {
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}
