@@ -9,7 +9,7 @@ export default defineConfig({
     observability: { enabled: true },
     workersDev: true,
     previewUrls: false,
-    assets: { notFoundHandling: '404-page' },
+    assets: { notFoundHandling: 'none' },
     env: {
       MEIN_DO: bindings.durableObject({
         worker: workerConfig,
