@@ -12,6 +12,7 @@ catalog:
   vite-plus: 1.10.0
   typescript: ^6.0.3
   '@types/node': ^26.6.12
+  cf: ^1.1.0
 
 overrides:
   vite@*: 'catalog:'

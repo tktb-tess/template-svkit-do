@@ -1,13 +1,19 @@
 {
   "name": "svkit-do-template",
   "version": "0.1.0",
-  "type": "module",
   "private": true,
+  "type": "module",
   "scripts": {
     "do": "pnpm -F do",
     "svkit": "pnpm -F svkit"
   },
-  "packageManager": "pnpm@12.29.0",
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "cf": "^1.1.0",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -15,10 +21,5 @@
       "onFail": "download"
     }
   },
-  "devDependencies": {
-    "@types/node": "catalog:",
-    "typescript": "catalog:",
-    "vite": "catalog:",
-    "vite-plus": "catalog:"
-  }
+  "packageManager": "pnpm@12.29.0"
 }
