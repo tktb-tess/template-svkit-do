@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "do": "pnpm -F do",
-    "svkit": "pnpm -F svkit"
+    "svkit": "pnpm -F svkit",
+    "tgen": "pnpm do tgen && pnpm svkit tgen",
+    "format": "vp fmt"
   },
   "devDependencies": {
     "@types/node": "catalog:",
-    "cf": "^1.1.0",
+    "cf": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"

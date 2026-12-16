@@ -12,8 +12,10 @@
     "build": "cf build",
     "preview": "vp preview",
     "prepare": "svelte-kit sync || echo ''",
+    "sync": "svelte-kit sync",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "tgen": "cf workers types"
   },
   "devDependencies": {
     "@sveltejs/adapter-cloudflare": "^10.0.0",

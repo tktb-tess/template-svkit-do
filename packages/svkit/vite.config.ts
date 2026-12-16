@@ -1,16 +1,19 @@
-import adapter from '@sveltejs/adapter-cloudflare';
-import { sveltekit } from '@sveltejs/kit/vite';
+import cloudflare from '@sveltejs/adapter-cloudflare';
+import { sveltekit, type Config } from '@sveltejs/kit/vite';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
+const kitConfig: Config = {
+  adapter: cloudflare(),
+  compilerOptions: {
+    runes: (o) => (o.filename.split(/[/\\]/).includes('node_modules') ? undefined : true),
+    experimental: { async: true },
+  },
+  experimental: { remoteFunctions: true },
+};
+
 export default defineConfig({
-  plugins: lazyPlugins(() => [
-    sveltekit({
-      compilerOptions: {
-        // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
-        runes: ({ filename }) =>
-          filename.split(/[/\\]/).includes('node_modules') ? undefined : true,
-      },
-      adapter: adapter(),
-    }),
-  ]),
+  plugins: lazyPlugins(() => [sveltekit(kitConfig)]),
+  build: { minify: 'oxc' },
+  server: { port: 8000 },
+  preview: { port: 8000 },
 });

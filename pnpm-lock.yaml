@@ -210,7 +210,7 @@ importers:
         specifier: 'catalog:'
         version: 26.6.12
       cf:
-        specifier: ^1.1.0
+        specifier: 'catalog:'
         version: 1.1.0(@types/node@26.6.12)
       typescript:
         specifier: 'catalog:'

@@ -1,7 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
 
-export class MyDO extends DurableObject<Env> {
-  async greeting() {
+export class MeinDO extends DurableObject<Env> {
+  async greet(): Promise<Response> {
     return Response.json({ message: 'Hallo! Was ist los?' });
   }
 }

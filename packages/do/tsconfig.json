@@ -3,7 +3,7 @@
     "target": "es2024",
     "module": "esnext",
     "lib": ["ES2024", "DOM"],
-    "types": ["./.cloudflare/types/index.d.ts", "node"],
+    "types": ["./.cloudflare/types/index.d.ts"],
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
 

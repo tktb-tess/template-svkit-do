@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp dev",
-    "build": "tsc && vp build",
+    "dev": "cf dev",
+    "build": "tsc && cf build",
     "preview": "vp preview",
-    "deploy": "cf deploy"
+    "tgen": "cf workers types"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.3",

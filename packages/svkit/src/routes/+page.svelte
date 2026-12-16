@@ -1,4 +1,5 @@
 <script lang="ts">
+  const { data } = $props();
 </script>
 
-<h1>Welkommen zu SvelteKit</h1>
+<h1>{data}</h1>
