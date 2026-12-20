@@ -7,7 +7,7 @@
     "do": "pnpm -F do",
     "svkit": "pnpm -F svkit",
     "tgen": "pnpm do tgen && pnpm svkit tgen",
-    "format": "vp fmt"
+    "build": "pnpm do build && pnpm svkit build"
   },
   "devDependencies": {
     "@types/node": "catalog:",
