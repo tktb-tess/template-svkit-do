@@ -2,7 +2,7 @@ import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
   fmt: {
-    ignorePatterns: [],
+    ignorePatterns: ['pnpm-lock.yaml'],
     useTabs: false,
     tabWidth: 2,
     sortPackageJson: true,
@@ -10,6 +10,8 @@ export default defineConfig({
     svelte: true,
   },
   lint: {
+    jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+    rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
     options: { typeAware: true, typeCheck: true },
   },
 });
