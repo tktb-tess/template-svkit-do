@@ -22,5 +22,5 @@
       "extensions": [".svelte"]
     }
   ],
-  "include": ["src", "vite.config.ts", ".cloudflare/types"]
+  "include": ["src", "*.config.ts", ".cloudflare/types"]
 }

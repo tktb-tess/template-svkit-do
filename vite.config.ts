@@ -12,6 +12,7 @@ export default defineConfig({
   lint: {
     jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
     rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
-    options: { typeAware: true, typeCheck: true },
+    // VSCodeのoxc拡張機能が `--runExternalCode` ありでlintできないため、設定をオフにし、CLI上でフラグを渡す
+    // options: { typeAware: true, typeCheck: true },
   },
 });

@@ -7,7 +7,8 @@
     "do": "pnpm -F @template-svkit-do/do",
     "svkit": "pnpm -F @template-svkit-do/svkit",
     "tgen": "pnpm do tgen && pnpm svkit tgen",
-    "build": "pnpm do build && pnpm svkit build"
+    "build": "pnpm do build && pnpm svkit build",
+    "lint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 vp lint --type-aware --type-check"
   },
   "devDependencies": {
     "@types/node": "catalog:",
