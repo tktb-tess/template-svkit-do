@@ -1,9 +1,9 @@
 # template-svkit-do
 
-A project template of following stack
+A project template of following stacks
 
-- SvelteKit v3
+- Framework: SvelteKit >=3
 - Durable Objects
-- Vite+
-- TypeScript v7.1
+- Toolchain: Vite+
+- TypeScript >=7.1
 - Cloudflare `cf` CLI
