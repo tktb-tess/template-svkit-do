@@ -3,7 +3,7 @@ import { workerConfig } from '../do/cloudflare.config.ts';
 
 export default defineConfig({
   worker: {
-    name: 'svkit-do-template-s',
+    name: 'template-svkit-do-s',
     compatibilityDate: '2026-12-08',
     compatibilityFlags: ['nodejs_compat'],
     observability: { enabled: true },

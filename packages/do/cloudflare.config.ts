@@ -2,7 +2,7 @@ import { defineConfig, defineWorker, exports } from 'cf/config';
 import * as entrypoint from './src/index.ts' with { type: 'cf-worker' };
 
 export const workerConfig = defineWorker({
-  name: 'svkit-do-template-d',
+  name: 'template-svkit-do-d',
   entrypoint,
   compatibilityDate: '2026-12-08',
   compatibilityFlags: ['nodejs_compat'],

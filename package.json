@@ -1,11 +1,11 @@
 {
-  "name": "svkit-do-template",
+  "name": "template-svkit-do",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "do": "pnpm -F do",
-    "svkit": "pnpm -F svkit",
+    "do": "pnpm -F @template-svkit-do/do",
+    "svkit": "pnpm -F @template-svkit-do/svkit",
     "tgen": "pnpm do tgen && pnpm svkit tgen",
     "build": "pnpm do build && pnpm svkit build"
   },

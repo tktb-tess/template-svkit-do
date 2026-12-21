@@ -187,10 +187,10 @@ catalogs:
       specifier: ^26.6.12
       version: 26.6.12
     cf:
-      specifier: ^1.1.0
+      specifier: ^1.2.0
       version: 1.2.0
     typescript:
-      specifier: ^7.0.0
+      specifier: ^7.1.2
       version: 7.1.2
     valibot:
       specifier: ^1.6.0
