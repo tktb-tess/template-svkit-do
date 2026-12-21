@@ -15,9 +15,9 @@ export default defineConfig({
     workersDev: true,
     previewUrls: false,
     env: {
-      MEIN_DO: bindings.durableObject({
+      TEMPLATE_DO: bindings.durableObject({
         worker: workerConfig,
-        exportName: 'MeinDO',
+        exportName: 'TemplateDO',
       }),
     },
   },

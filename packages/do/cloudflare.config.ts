@@ -15,7 +15,7 @@ export const workerConfig = defineWorker({
   workersDev: false,
   previewUrls: false,
   exports: {
-    MeinDO: exports.durableObject({
+    TemplateDO: exports.durableObject({
       state: 'created',
       storage: 'sqlite',
     }),
