@@ -2,7 +2,7 @@ import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
   fmt: {
-    ignorePatterns: [],
+    ignorePatterns: ['pnpm-lock.yaml'],
     useTabs: false,
     tabWidth: 2,
     sortPackageJson: true,
@@ -10,6 +10,9 @@ export default defineConfig({
     svelte: true,
   },
   lint: {
-    options: { typeAware: true, typeCheck: true },
+    jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+    rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
+    // VSCodeのoxc拡張機能が `--runExternalCode` ありでlintできないため、設定をオフにし、CLI上でフラグを渡す
+    // options: { typeAware: true, typeCheck: true },
   },
 });

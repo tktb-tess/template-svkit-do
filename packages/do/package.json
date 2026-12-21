@@ -1,5 +1,5 @@
 {
-  "name": "do",
+  "name": "@template-svkit-do/do",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "tgen": "cf workers types"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.3",
+    "@cloudflare/vite-plugin": "^2.2.0",
     "cf": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
