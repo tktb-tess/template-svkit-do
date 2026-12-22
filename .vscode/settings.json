@@ -19,5 +19,6 @@
     "editor.quickSuggestions": { "strings": true },
     "editor.suggest.insertMode": "replace",
     "editor.defaultFormatter": "oxc.oxc-vscode"
-  }
+  },
+  "[html]": { "editor.defaultFormatter": "oxc.oxc-vscode" }
 }

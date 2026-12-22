@@ -1,0 +1,30 @@
+@layer reset, theme, base, components;
+@import './font.css';
+@import './reset.css' layer(reset);
+
+@layer theme {
+  :root {
+    --font-sans: 'inter-variable', 'noto-sans-jp', sans-serif;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+
+    &[data-color-scheme='light'] {
+      color-scheme: light;
+    }
+
+    &[data-color-scheme='dark'] {
+      color-scheme: dark;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-optical-sizing: auto;
+  }
+}
