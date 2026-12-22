@@ -1,6 +1,0 @@
-node_modules/
-.svelte-kit/
-.wrangler/
-.rxv/
-dist/
-.cloudflare/
