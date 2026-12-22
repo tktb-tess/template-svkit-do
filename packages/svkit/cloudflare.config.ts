@@ -1,5 +1,4 @@
 import { defineConfig, bindings } from 'cf/config';
-import type { CloudflareConfig } from 'cf/config';
 import { workerConfig } from '../do/cloudflare.config.ts';
 
 export default defineConfig({
@@ -19,6 +18,7 @@ export default defineConfig({
         worker: workerConfig,
         exportName: 'TemplateDO',
       }),
+      APP_NAME: bindings.text('template-svkit-do'),
     },
   },
-} as const satisfies CloudflareConfig);
+});

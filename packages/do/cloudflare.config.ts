@@ -1,5 +1,4 @@
 import { defineConfig, defineWorker, exports } from 'cf/config';
-import type { WorkerConfig, CloudflareConfig } from 'cf/config';
 import * as entrypoint from './src/index.ts' with { type: 'cf-worker' };
 
 export const workerConfig = defineWorker({
@@ -20,8 +19,8 @@ export const workerConfig = defineWorker({
       storage: 'sqlite',
     }),
   },
-} as const satisfies WorkerConfig);
+});
 
 export default defineConfig({
   worker: workerConfig,
-} as const satisfies CloudflareConfig);
+});
