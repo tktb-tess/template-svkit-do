@@ -5,6 +5,7 @@
 @layer theme {
   :root {
     --font-sans: 'inter-variable', 'noto-sans-jp', sans-serif;
+    --font-feature: 'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
   }
 }
 
@@ -23,8 +24,9 @@
 
   body {
     font-family: var(--font-sans);
+    font-feature-settings: var(--font-feature);
+    font-optical-sizing: auto;
     font-size: 1rem;
     line-height: 1.5;
-    font-optical-sizing: auto;
   }
 }

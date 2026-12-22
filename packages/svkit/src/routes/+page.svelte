@@ -1,5 +1,5 @@
 <script lang="ts">
-  const { data } = $props();
+  import { APP_NAME } from '$app/env/public';
 </script>
 
-<pre>{data.message}</pre>
+<h1>Willkommen auf {APP_NAME}!</h1>
