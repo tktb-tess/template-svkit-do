@@ -12,4 +12,5 @@ h5,
 h6 {
   font: unset;
   font-size: revert;
+  margin: unset;
 }
