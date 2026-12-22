@@ -242,6 +242,9 @@ importers:
       '@cloudflare/vite-plugin':
         specifier: ^2.2.0
         version: 2.2.0(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(typescript@7.1.2))(workerd@1.20261216.1)
+      '@template-svkit-do/schema':
+        specifier: 'workspace:'
+        version: link:../schema
       cf:
         specifier: 'catalog:'
         version: 1.2.0(@types/node@26.6.12)
@@ -261,6 +264,18 @@ importers:
         specifier: 'catalog:'
         version: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(svelte@5.61.1)(typescript@7.1.2)
 
+  packages/schema:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      valibot:
+        specifier: 'catalog:'
+        version: 1.6.0(typescript@7.1.2)
+
   packages/svkit:
     devDependencies:
       '@sveltejs/adapter-cloudflare':
@@ -275,6 +290,9 @@ importers:
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.3
         version: 7.3.3(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(typescript@7.1.2))(svelte@5.61.1)
+      '@template-svkit-do/schema':
+        specifier: 'workspace:'
+        version: link:../schema
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12

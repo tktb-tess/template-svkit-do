@@ -11,6 +11,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.2.0",
+    "@template-svkit-do/schema": "workspace:",
     "cf": "catalog:",
     "type-fest": "catalog:",
     "typescript": "catalog:",

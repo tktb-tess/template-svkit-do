@@ -23,6 +23,7 @@
     "@sveltejs/kit": "^3.5.3",
     "@sveltejs/ts-content-mapper": "^0.2.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@template-svkit-do/schema": "workspace:",
     "@types/node": "catalog:",
     "cf": "catalog:",
     "svelte": "^5.61.1",

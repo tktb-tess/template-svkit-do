@@ -1,10 +1,9 @@
 import { DurableObject } from 'cloudflare:workers';
-import { Category, Memo } from './decl';
-import * as v from 'valibot';
 import type { ReadonlyDeep } from 'type-fest';
+import { Category, MemoAndCreatedAt, Memo } from '@template-svkit-do/schema';
 
 export class TemplateDO extends DurableObject<Env> {
-  readonly #memos: Memo[];
+  readonly #memos: MemoAndCreatedAt[];
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -23,10 +22,10 @@ export class TemplateDO extends DurableObject<Env> {
       )
       .toArray();
 
-    this.#memos = cols.filter((m) => v.is(Memo, m));
+    this.#memos = cols.filter((m) => MemoAndCreatedAt.test(m));
   }
 
-  getMemos(): ReadonlyDeep<Memo[]> {
+  getMemos(): ReadonlyDeep<MemoAndCreatedAt[]> {
     return this.#memos;
   }
 
@@ -42,19 +41,27 @@ export class TemplateDO extends DurableObject<Env> {
     );
   }
 
-  addMemos(memos: readonly Omit<Memo, 'created_at'>[]) {
+  addMemos(memos: readonly Memo[]) {
     const created_at = new Date().toISOString();
     memos.forEach((m) => {
       const { title, category, text } = m;
       this.#memos.push({ title, category, text, created_at });
     });
 
-    const binda = memos.map(() => `(?, ?, ?, ?)`).join(',');
+    const binds = memos.map(() => `(?, ?, ?, ?)`).join(',');
 
-    const queryString = `INSERT INTO memos (title, category, text, created_at) VALUES ${binda};`;
+    const queryString = `INSERT INTO memos (title, category, text, created_at) VALUES ${binds};`;
     const flatten = memos.flatMap((m) => [m.title, m.category, m.text, created_at]);
 
     this.ctx.storage.sql.exec(queryString, ...flatten);
+  }
+
+  searchByCategory(category: Category) {
+    const arr = this.ctx.storage.sql
+      .exec(`SELECT * FROM memos WHERE category = ?;`, category)
+      .toArray();
+
+    return arr.filter((m) => MemoAndCreatedAt.test(m));
   }
 }
 
