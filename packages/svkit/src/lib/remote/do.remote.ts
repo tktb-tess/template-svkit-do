@@ -10,7 +10,7 @@ export const getMemos = query(async () => {
   return memos;
 });
 
-export const addMemo = command(Memo.schema, async (memo) => {
+export const addMemo = command(Memo, async (memo) => {
   const stub = env.TEMPLATE_DO.getByName(NAME);
   const { title, text, category } = memo;
   await stub.addMemo(title, category, text);

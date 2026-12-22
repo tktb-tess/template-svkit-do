@@ -6,7 +6,7 @@
   {const memos = await getMemos()}
 
   <ul class="memo-list">
-    {#each memos as memo}
+    {#each memos as memo (memo.id)}
       <li class="memo-item">
         <h2>{memo.title}</h2>
         <p>Category: {memo.category}</p>
