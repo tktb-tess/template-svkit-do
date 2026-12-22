@@ -189,6 +189,9 @@ catalogs:
     cf:
       specifier: ^1.2.0
       version: 1.2.0
+    type-fest:
+      specifier: ^6.0.3
+      version: 6.0.3
     typescript:
       specifier: ^7.1.2
       version: 7.1.2
@@ -218,6 +221,9 @@ importers:
       kiso.css:
         specifier: ^1.2.5
         version: 1.2.5
+      type-fest:
+        specifier: 'catalog:'
+        version: 6.0.3
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -239,9 +245,15 @@ importers:
       cf:
         specifier: 'catalog:'
         version: 1.2.0(@types/node@26.6.12)
+      type-fest:
+        specifier: 'catalog:'
+        version: 6.0.3
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
+      valibot:
+        specifier: 'catalog:'
+        version: 1.6.0(typescript@7.1.2)
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(typescript@7.1.2)'
@@ -275,6 +287,9 @@ importers:
       svelte-check:
         specifier: ^4.8.1
         version: 4.8.1(picomatch@4.0.7)(svelte@5.61.1)(typescript@7.1.2)
+      type-fest:
+        specifier: 'catalog:'
+        version: 6.0.3
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1943,6 +1958,10 @@ packages:
     resolution: {integrity: sha512-2YU/U7NOZETqZwyug2CM/tGF361yMEq6XwRvs1pArKGUixpLTbPKUN8oFuDi26Vtzj0QDuullT3NEAuRW4j0FQ==}
     engines: {node: '>=18'}
 
+  tagged-tag@1.0.0:
+    resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
+    engines: {node: '>=20'}
+
   tinybench@6.2.5:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
     engines: {node: '>=20.0.0'}
@@ -1977,6 +1996,10 @@ packages:
     resolution: {integrity: sha512-XUutShrkHulq1oWJQWldEAL7/R6Cgy3PZV3jroYygOjHdlJpql9rEbdPj/kflE/0lTeHXJDHYoyz7s42FIjmmw==}
     engines: {node: '>=16.20.0'}
     hasBin: true
+
+  type-fest@6.0.3:
+    resolution: {integrity: sha512-MOJXegkac3h+sWdVb6VY/ACclsa71z3BprNpedGV8ljIzYCo+LRWgyIkWhidKNoiNJOb6kUds1pNCyzQ2p6hJQ==}
+    engines: {node: '>=22'}
 
   typescript@7.1.2:
     resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
@@ -3416,6 +3439,8 @@ snapshots:
     transitivePeerDependencies:
       - '@typescript-eslint/types'
 
+  tagged-tag@1.0.0: {}
+
   tinybench@6.2.5: {}
 
   tinyexec@1.5.1: {}
@@ -3446,6 +3471,10 @@ snapshots:
       '@tsrs/linux-x64-musl': 7.1.0-rc.5
       '@tsrs/win32-arm64': 7.1.0-rc.5
       '@tsrs/win32-x64': 7.1.0-rc.5
+
+  type-fest@6.0.3:
+    dependencies:
+      tagged-tag: 1.0.0
 
   typescript@7.1.2:
     optionalDependencies:

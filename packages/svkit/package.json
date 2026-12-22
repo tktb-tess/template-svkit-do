@@ -27,6 +27,7 @@
     "cf": "catalog:",
     "svelte": "^5.61.1",
     "svelte-check": "^4.8.1",
+    "type-fest": "catalog:",
     "typescript": "catalog:",
     "valibot": "catalog:",
     "vite": "catalog:",
