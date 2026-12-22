@@ -1,0 +1,22 @@
+{
+  "name": "@template-svkit-do/do",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "tsc && cf build",
+    "preview": "vp preview",
+    "tgen": "cf workers types"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.0",
+    "@template-svkit-do/schema": "workspace:",
+    "cf": "catalog:",
+    "type-fest": "catalog:",
+    "typescript": "catalog:",
+    "valibot": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

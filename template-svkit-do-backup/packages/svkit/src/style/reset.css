@@ -1,0 +1,16 @@
+@import 'kiso.css';
+
+body {
+  display: flow-root;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font: unset;
+  font-size: revert;
+  margin: unset;
+}

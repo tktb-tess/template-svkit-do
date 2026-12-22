@@ -1,0 +1,32 @@
+{
+  "name": "template-svkit-do",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "do": "pnpm -F @template-svkit-do/do",
+    "svkit": "pnpm -F @template-svkit-do/svkit",
+    "schema": "pnpm -F @template-svkit-do/schema",
+    "tgen": "pnpm do tgen && pnpm svkit tgen",
+    "build": "pnpm do build && pnpm svkit build",
+    "lint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 vp lint --type-aware --type-check"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "cf": "catalog:",
+    "kiso.css": "^1.2.5",
+    "type-fest": "catalog:",
+    "typescript": "catalog:",
+    "valibot": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.30.1"
+}
