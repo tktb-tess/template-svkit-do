@@ -5,8 +5,11 @@
 <form class="memo-form" {...addMemo}>
   <label class="title">
     <span>Title</span>
-    <input {...addMemo.fields.title.as('text')} />
+    <input {...addMemo.fields.title.as('text')} required />
   </label>
+  {#each addMemo.fields.title.issues() as issue}
+    <p class="issue">{issue.message}</p>
+  {/each}
   <h3>Category</h3>
   <div class="category">
     <label>
@@ -22,14 +25,17 @@
       Caution
     </label>
   </div>
+  {#each addMemo.fields.category.issues() as issue}
+    <p class="issue">{issue.message}</p>
+  {/each}
   <label class="text">
     <span>Text</span>
-    <textarea {...addMemo.fields.text.as('text')}></textarea>
+    <textarea {...addMemo.fields.text.as('text')} required></textarea>
   </label>
-  <button class="add-btn">Add</button>
-  {#each addMemo.fields.issues() as issue}
-    <p>{issue}</p>
+  {#each addMemo.fields.text.issues() as issue}
+    <p class="issue">{issue.message}</p>
   {/each}
+  <button class="add-btn">Add</button>
 </form>
 
 <style>
@@ -107,6 +113,10 @@
 
     button {
       justify-self: safe center;
+    }
+
+    .issue {
+      color: light-dark(red, yellow);
     }
   }
 </style>
