@@ -14,11 +14,11 @@ export const addMemo = form(Memo, async (memo) => {
   const stub = getStub();
   const { title, text, category } = memo;
   await stub.addMemo(title, category, text);
-  await getMemos().refresh();
+  void getMemos().refresh();
 });
 
 export const deleteMemo = command(ID, async (memoid) => {
   const stub = getStub();
   await stub.deleteMemo(memoid);
-  await getMemos().refresh();
+  void getMemos().refresh();
 });
