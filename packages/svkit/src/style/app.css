@@ -50,3 +50,18 @@
     }
   }
 }
+
+@layer components {
+  .sr-only {
+    position: absolute !important;
+    inset-block-start: 0 !important;
+    inset-inline-start: 0 !important;
+    block-size: 1px !important;
+    inline-size: 1px !important;
+    margin: -1px !important;
+    white-space: no-wrap !important;
+    overflow: clip !important;
+    clip-path: inset(50%) !important;
+    outline: none !important;
+  }
+}

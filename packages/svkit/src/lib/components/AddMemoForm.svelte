@@ -13,15 +13,15 @@
   <h3>Category</h3>
   <div class="category">
     <label>
-      <input {...addMemo.fields.category.as('radio', 'todo', true)} />
+      <input class="sr-only" {...addMemo.fields.category.as('radio', 'todo', true)} />
       Todo
     </label>
     <label>
-      <input {...addMemo.fields.category.as('radio', 'info')} />
+      <input class="sr-only" {...addMemo.fields.category.as('radio', 'info')} />
       Info
     </label>
     <label>
-      <input {...addMemo.fields.category.as('radio', 'caution')} />
+      <input class="sr-only" {...addMemo.fields.category.as('radio', 'caution')} />
       Caution
     </label>
   </div>
@@ -74,16 +74,6 @@
 
       > label > input {
         appearance: none;
-        position: absolute;
-        inset-block-start: 0;
-        inset-inline-start: 0;
-        block-size: 1px;
-        inline-size: 1px;
-        margin: -1px;
-        white-space: no-wrap;
-        overflow: clip;
-        clip-path: inset(50%);
-        outline: none;
       }
 
       > label:has(> input:checked) {
