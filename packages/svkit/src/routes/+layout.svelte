@@ -4,7 +4,7 @@
   import { asset } from '$app/paths';
   import type { LayoutProps } from './$types';
 
-  let { children }: LayoutProps = $props();
+  const { children }: LayoutProps = $props();
 </script>
 
 <svelte:head>
@@ -28,7 +28,6 @@
   @layer components {
     .root {
       display: grid;
-
       min-block-size: 100dvb;
 
       grid-template-areas:

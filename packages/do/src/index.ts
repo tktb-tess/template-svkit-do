@@ -55,10 +55,16 @@ export class TemplateDO extends DurableObject<Env> {
     const res = v.safeParse(ID, newid);
 
     if (res.success) {
-      console.log({ message: 'new memo', title, category, text, created_at, memoid: res.output });
+      console.log({
+        message: 'new memo',
+        memo: { title, category, text, created_at, memoid: res.output },
+      });
       return res.output;
     } else {
-      console.error({ message: 'failed to get memoid', title, category, text, created_at });
+      console.error({
+        message: 'failed to get memoid',
+        memo: { title, category, text, created_at },
+      });
       return null;
     }
   }
