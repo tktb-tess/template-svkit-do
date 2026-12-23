@@ -27,10 +27,10 @@ export class TemplateDO extends DurableObject<Env> {
         const res = v.safeParse(MemoWithCreatedAtAndID, m);
         if (res.success) {
           return res.output;
-        } else {
-          console.error(res.issues);
-          return null;
         }
+
+        console.error(res.issues);
+        return null;
       })
       .filter((m) => m != null);
 
@@ -60,13 +60,13 @@ export class TemplateDO extends DurableObject<Env> {
         memo: { title, category, text, created_at, memoid: res.output },
       });
       return res.output;
-    } else {
-      console.error({
-        message: 'failed to get memoid',
-        memo: { title, category, text, created_at },
-      });
-      return null;
     }
+
+    console.error({
+      message: 'failed to get memoid',
+      memo: { title, category, text, created_at },
+    });
+    return null;
   }
 
   deleteMemo(memoid: ID) {
@@ -90,10 +90,10 @@ export class TemplateDO extends DurableObject<Env> {
 
         if (res.success) {
           return res.output;
-        } else {
-          console.error(res.issues);
-          return null;
         }
+
+        console.error(res.issues);
+        return null;
       })
       .filter((m) => m != null);
 

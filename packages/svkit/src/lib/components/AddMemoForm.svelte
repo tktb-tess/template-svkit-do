@@ -1,5 +1,6 @@
 <script lang="ts">
   import { addMemo } from '#lib/remote/do.remote.ts';
+  import {} from '$app/env';
 </script>
 
 <form class="memo-form" {...addMemo}>
@@ -47,10 +48,11 @@
       text-align: center;
     }
 
-    input[type='text'],
+    input,
     textarea {
       text-align: start;
       border: solid 1px var(--color-border);
+      border-radius: 0.25rem;
     }
 
     .category {
