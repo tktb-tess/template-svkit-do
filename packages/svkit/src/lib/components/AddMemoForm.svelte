@@ -47,9 +47,10 @@
       text-align: center;
     }
 
-    input,
+    input[type='text'],
     textarea {
       text-align: start;
+      border: solid 1px var(--color-border);
     }
 
     .category {
