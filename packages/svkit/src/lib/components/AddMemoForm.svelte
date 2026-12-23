@@ -38,6 +38,11 @@
       text-align: center;
     }
 
+    input,
+    textarea {
+      text-align: start;
+    }
+
     .category {
       display: flex;
       gap: 1.5rem;
@@ -46,9 +51,9 @@
       > label {
         display: block;
         border: solid 1px var(--color-border);
-        border-radius: 0.25rem;
         position: relative;
         min-inline-size: 0;
+        padding-inline: 0.5rem;
       }
 
       > label > input {
