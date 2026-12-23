@@ -27,6 +27,9 @@
     <textarea {...addMemo.fields.text.as('text')}></textarea>
   </label>
   <button class="add-btn">Add</button>
+  {#each addMemo.fields.issues() as issue}
+    <p>{issue}</p>
+  {/each}
 </form>
 
 <style>
@@ -54,6 +57,13 @@
         position: relative;
         min-inline-size: 0;
         padding-inline: 0.5rem;
+        cursor: pointer;
+
+        @media (any-hover: hover) {
+          &:hover {
+            background-color: hsl(from canvasText h s l / 15%);
+          }
+        }
       }
 
       > label > input {
