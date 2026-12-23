@@ -3,7 +3,7 @@
 </script>
 
 <svelte:boundary>
-  {const memos = $state(await getMemos())}
+  {const memos = await getMemos()}
 
   <ul class="memo-list">
     {#each memos as memo (memo.memoid)}

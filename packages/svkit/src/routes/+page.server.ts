@@ -1,1 +1,1 @@
-export const load = async () => {};
+export const prerender = false;
