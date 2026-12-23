@@ -1,18 +1,4 @@
-@font-face {
-  font-family: 'inter-variable';
-  src: local('Inter');
-  font-display: swap;
-  font-weight: 100 900;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'inter-variable';
-  src: local('Inter Italic');
-  font-display: swap;
-  font-weight: 100 900;
-  font-style: italic;
-}
+@import 'https://api.tktb-tess.dev/fonts/Inter/font-face.css';
 
 @font-face {
   font-family: 'noto-sans-jp';

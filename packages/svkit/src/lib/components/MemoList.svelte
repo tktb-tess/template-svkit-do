@@ -2,6 +2,7 @@
   import { getAllMemos, deleteMemo } from '#lib/remote/do.remote.ts';
 </script>
 
+<h2>Memo list</h2>
 <svelte:boundary>
   <ul class="memo-list">
     {#each await getAllMemos() as memo (memo.memoid)}
@@ -25,6 +26,10 @@
 
 <style>
   @layer components {
+    h2 {
+      text-align: center;
+    }
+
     .memo-list {
       display: grid;
       grid-template-columns: auto;
@@ -33,9 +38,14 @@
 
     .memo-item {
       display: grid;
-      border: solid 1px hsl(from canvasText h s l / 30%);
+      border: solid 1px var(--color-border);
       gap: 0.25rem;
       border-radius: 0.25rem;
+      padding: 2rem 1rem;
+
+      > button {
+        justify-self: safe flex-end;
+      }
     }
   }
 </style>

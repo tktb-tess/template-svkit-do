@@ -4,7 +4,7 @@
 
 <form class="memo-form" {...addMemo}>
   <label class="title">
-    Title
+    <span>Title</span>
     <input {...addMemo.fields.title.as('text')} />
   </label>
   <h3>Category</h3>
@@ -26,7 +26,7 @@
     <span>Text</span>
     <textarea {...addMemo.fields.text.as('text')}></textarea>
   </label>
-  <button>Add</button>
+  <button class="add-btn">Add</button>
 </form>
 
 <style>
@@ -35,7 +35,7 @@
       display: grid;
       grid-template-columns: auto;
       gap: 1rem;
-      justify-items: safe center;
+      text-align: center;
     }
 
     .category {
@@ -71,15 +71,27 @@
     .text {
       display: grid;
       gap: 0.5rem;
+      justify-items: safe center;
+    }
+
+    textarea {
+      display: block;
+      inline-size: 100%;
+      min-block-size: 300px;
     }
 
     .title {
       display: flex;
       gap: 0.5rem;
+      justify-content: safe center;
 
       > * {
         min-inline-size: 0;
       }
+    }
+
+    button {
+      justify-self: safe center;
     }
   }
 </style>
