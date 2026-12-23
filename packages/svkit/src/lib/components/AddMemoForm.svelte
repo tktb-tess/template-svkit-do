@@ -75,7 +75,14 @@
       > label > input {
         appearance: none;
         position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
         block-size: 1px;
+        inline-size: 1px;
+        margin: -1px;
+        white-space: no-wrap;
+        overflow: clip;
+        clip-path: inset(50%);
         outline: none;
       }
 
