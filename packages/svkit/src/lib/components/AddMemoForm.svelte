@@ -1,6 +1,5 @@
 <script lang="ts">
   import { addMemo } from '#lib/remote/do.remote.ts';
-  import {} from '$app/env';
 </script>
 
 <form class="memo-form" {...addMemo}>
