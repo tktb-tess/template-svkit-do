@@ -1,20 +1,12 @@
 <script lang="ts">
-  import { getMemos, deleteMemo } from '#lib/remote/do.remote.ts';
+  import { getAllMemos, deleteMemo } from '#lib/remote/do.remote.ts';
 </script>
 
 <svelte:boundary>
   <ul class="memo-list">
-    {#each await getMemos() as memo (memo.memoid)}
+    {#each await getAllMemos() as memo (memo.memoid)}
       <li class="memo-item">
-        <button
-          type="button"
-          onclick={() => {
-            deleteMemo(memo.memoid);
-            getMemos().refresh();
-          }}
-        >
-          Delete
-        </button>
+        <button type="button" onclick={() => deleteMemo(memo.memoid)}> Delete </button>
         <h2>{memo.title}</h2>
         <p>Category: {memo.category}</p>
         <p>{memo.text}</p>
