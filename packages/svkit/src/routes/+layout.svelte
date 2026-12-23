@@ -29,7 +29,7 @@
     .root {
       display: grid;
 
-      min-inline-size: 100dvb;
+      min-block-size: 100dvb;
 
       grid-template-areas:
         'h h h'

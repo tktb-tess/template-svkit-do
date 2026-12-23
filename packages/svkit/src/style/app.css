@@ -8,7 +8,7 @@
     --font-feature: 'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
 
     --color-border: hsl(from canvasText h s l / 30%);
-    --color-side: light-dark(hsl(225 20 95), hsl(225 5 10));
+    --color-side: light-dark(hsl(225 60 95), hsl(225 40 15));
   }
 }
 
