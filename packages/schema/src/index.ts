@@ -5,9 +5,9 @@ const Category = v.union([v.literal('todo'), v.literal('info'), v.literal('cauti
 type Category = v.InferOutput<typeof Category>;
 
 const Memo = v.object({
-  title: v.string(),
+  title: v.pipe(v.string(), v.nonEmpty(), v.maxLength(100)),
   category: Category,
-  text: v.string(),
+  text: v.pipe(v.string(), v.nonEmpty(), v.maxLength(10000)),
 });
 
 type Memo = v.InferOutput<typeof Memo>;

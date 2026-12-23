@@ -6,7 +6,7 @@ const getStub = () => env.TEMPLATE_DO.getByName('global');
 
 export const getMemos = query(async () => {
   const stub = getStub();
-  const memos = await stub.getMemos();
+  const memos = await stub.getAllMemos();
   return memos;
 });
 
@@ -14,11 +14,9 @@ export const addMemo = form(Memo, async (memo) => {
   const stub = getStub();
   const { title, text, category } = memo;
   await stub.addMemo(title, category, text);
-  void getMemos().refresh();
 });
 
 export const deleteMemo = command(ID, async (memoid) => {
   const stub = getStub();
   await stub.deleteMemo(memoid);
-  void getMemos().refresh();
 });

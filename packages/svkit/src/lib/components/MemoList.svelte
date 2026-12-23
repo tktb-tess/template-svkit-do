@@ -3,12 +3,18 @@
 </script>
 
 <svelte:boundary>
-  {const memos = await getMemos()}
-
   <ul class="memo-list">
-    {#each memos as memo (memo.memoid)}
+    {#each await getMemos() as memo (memo.memoid)}
       <li class="memo-item">
-        <button type="button" onclick={() => deleteMemo(memo.memoid)}>Delete</button>
+        <button
+          type="button"
+          onclick={() => {
+            deleteMemo(memo.memoid);
+            getMemos().refresh();
+          }}
+        >
+          Delete
+        </button>
         <h2>{memo.title}</h2>
         <p>Category: {memo.category}</p>
         <p>{memo.text}</p>

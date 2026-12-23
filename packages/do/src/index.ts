@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import type { ReadonlyDeep } from 'type-fest';
-import { Category, Memo, MemoWithCreatedAtAndID, ID } from '@template-svkit-do/schema';
+import { Category, MemoWithCreatedAtAndID, ID } from '@template-svkit-do/schema';
 import * as v from 'valibot';
 
 export class TemplateDO extends DurableObject<Env> {
@@ -19,7 +19,7 @@ export class TemplateDO extends DurableObject<Env> {
     );
   }
 
-  getMemos(): ReadonlyDeep<MemoWithCreatedAtAndID[]> {
+  getAllMemos(): ReadonlyDeep<MemoWithCreatedAtAndID[]> {
     console.log('called getMemos()');
     const array = this.ctx.storage.sql.exec(`SELECT * FROM memos;`).toArray();
     const filtered = array
@@ -38,36 +38,36 @@ export class TemplateDO extends DurableObject<Env> {
     return filtered;
   }
 
-  addMemo(title: string, category: Category, text: string) {
+  addMemo(title: string, category: Category, text: string): ID | null {
     console.log('called addMemo()');
     const created_at = new Date().toISOString();
-    console.log({ message: 'new memo', title, category, text, created_at });
 
-    this.ctx.storage.sql.exec(
-      `INSERT INTO memos (title, category, text, created_at) VALUES (?, ?, ?, ?);`,
-      title,
-      category,
-      text,
-      created_at,
-    );
-  }
+    const newid = this.ctx.storage.sql
+      .exec(
+        `INSERT INTO memos (title, category, text, created_at) VALUES (?, ?, ?, ?) RETURNING memoid;`,
+        title.trim(),
+        category,
+        text.trim(),
+        created_at,
+      )
+      .one()['memoid'];
 
-  addMemos(memos: readonly Memo[]) {
-    console.log('called addMemos()');
-    const created_at = new Date().toISOString();
-    const binds = memos.map(() => `(?, ?, ?, ?)`).join(',');
-    console.log({ message: 'new memos', memos, created_at });
+    const res = v.safeParse(ID, newid);
 
-    const queryString = `INSERT INTO memos (title, category, text, created_at) VALUES ${binds};`;
-    const flatten = memos.flatMap((m) => [m.title, m.category, m.text, created_at]);
-    this.ctx.storage.sql.exec(queryString, ...flatten);
+    if (res.success) {
+      console.log({ message: 'new memo', title, category, text, created_at, memoid: res.output });
+      return res.output;
+    } else {
+      console.error({ message: 'failed to get memoid', title, category, text, created_at });
+      return null;
+    }
   }
 
   deleteMemo(memoid: ID) {
     console.log('called deleteMemo()');
     const deleted = this.ctx.storage.sql
       .exec(`DELETE FROM memos WHERE memoid = ? RETURNING *;`, memoid)
-      .toArray();
+      .one();
 
     console.log({ message: 'deleted memo', memo: deleted });
   }
