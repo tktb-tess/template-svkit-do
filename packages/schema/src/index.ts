@@ -12,12 +12,17 @@ const Memo = v.object({
 
 type Memo = v.InferOutput<typeof Memo>;
 
-const MemoWithCreatedAtAndId = v.object({
+const __BRAND_ID: unique symbol = Symbol('ID');
+
+const ID = v.pipe(v.number(), v.integer(), v.minValue(0), v.brand(__BRAND_ID));
+type ID = v.InferOutput<typeof ID>;
+
+const MemoWithCreatedAtAndID = v.object({
   ...Memo.entries,
   created_at: v.pipe(v.string(), v.isoTimestamp()),
-  id: v.pipe(v.number(), v.integer(), v.minValue(0), v.brand('ID')),
+  memoid: ID,
 });
 
-type MemoWithCreatedAtAndId = v.InferOutput<typeof MemoWithCreatedAtAndId>;
+type MemoWithCreatedAtAndID = v.InferOutput<typeof MemoWithCreatedAtAndID>;
 
-export { Category, Memo, MemoWithCreatedAtAndId };
+export { Category, Memo, MemoWithCreatedAtAndID, ID };

@@ -6,6 +6,8 @@
   :root {
     --font-sans: 'inter-variable', 'noto-sans-jp', sans-serif;
     --font-feature: 'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
+
+    --color-border: hsl(from canvasText h s l / 30%);
   }
 }
 

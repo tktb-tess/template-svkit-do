@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import type { ReadonlyDeep } from 'type-fest';
-import { Category, Memo, MemoWithCreatedAtAndId } from '@template-svkit-do/schema';
+import { Category, Memo, MemoWithCreatedAtAndID, ID } from '@template-svkit-do/schema';
 import * as v from 'valibot';
 
 export class TemplateDO extends DurableObject<Env> {
@@ -9,7 +9,7 @@ export class TemplateDO extends DurableObject<Env> {
 
     ctx.storage.sql.exec(
       `CREATE TABLE IF NOT EXISTS memos (
-        id          INTEGER PRIMARY KEY,
+        memoid      INTEGER PRIMARY KEY,
         title       TEXT    NOT NULL,
         category    TEXT    NOT NULL,
         text        TEXT    NOT NULL,
@@ -18,11 +18,11 @@ export class TemplateDO extends DurableObject<Env> {
     );
   }
 
-  getMemos(): ReadonlyDeep<MemoWithCreatedAtAndId[]> {
+  getMemos(): ReadonlyDeep<MemoWithCreatedAtAndID[]> {
     const array = this.ctx.storage.sql.exec(`SELECT * FROM memos;`).toArray();
     return array
       .map((m) => {
-        const res = v.safeParse(MemoWithCreatedAtAndId, m);
+        const res = v.safeParse(MemoWithCreatedAtAndID, m);
         if (res.success) {
           return res.output;
         } else {
@@ -35,6 +35,7 @@ export class TemplateDO extends DurableObject<Env> {
 
   addMemo(title: string, category: Category, text: string) {
     const created_at = new Date().toISOString();
+
     this.ctx.storage.sql.exec(
       `INSERT INTO memos (title, category, text, created_at) VALUES (?, ?, ?, ?);`,
       title,
@@ -55,14 +56,18 @@ export class TemplateDO extends DurableObject<Env> {
     this.ctx.storage.sql.exec(queryString, ...flatten);
   }
 
-  searchByCategory(category: Category): ReadonlyDeep<MemoWithCreatedAtAndId[]> {
+  deleteMemo(memoid: ID) {
+    this.ctx.storage.sql.exec(`DELETE FROM memos WHERE memoid = ?;`, memoid);
+  }
+
+  searchByCategory(category: Category): ReadonlyDeep<MemoWithCreatedAtAndID[]> {
     const arr = this.ctx.storage.sql
       .exec(`SELECT * FROM memos WHERE category = ?;`, category)
       .toArray();
 
     return arr
       .map((m) => {
-        const res = v.safeParse(MemoWithCreatedAtAndId, m);
+        const res = v.safeParse(MemoWithCreatedAtAndID, m);
 
         if (res.success) {
           return res.output;
