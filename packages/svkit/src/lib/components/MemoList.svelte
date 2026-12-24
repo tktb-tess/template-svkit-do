@@ -6,11 +6,11 @@
 
 <svelte:boundary>
   <ul class="memo-list">
-    {#each await getAllMemos() as memo}
-      <pre>{memo.memoid}</pre>
+    {#each await getAllMemos() as memo (memo.memoid)}
+      {const deleteMemox = $derived(deleteMemo.for(memo.memoid))}
       <li class="memo-item">
-        <form class="del-btn" {...deleteMemo}>
-          <input {...deleteMemo.fields.memoid.as('hidden', memo.memoid)} />
+        <form class="del-btn" {...deleteMemox}>
+          <input {...deleteMemox.fields.memoid.as('hidden', memo.memoid)} />
           <button class="btn-theme-1 hov foc">Delete</button>
         </form>
         <h2>{memo.title}</h2>

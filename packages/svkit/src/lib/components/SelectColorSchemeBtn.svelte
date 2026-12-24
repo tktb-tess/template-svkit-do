@@ -44,6 +44,11 @@
       gap: 1rem;
     }
 
+    label {
+      position: relative;
+      min-inline-size: 0;
+    }
+
     label:has(> input:checked) {
       background-color: canvasText;
       color: canvas;

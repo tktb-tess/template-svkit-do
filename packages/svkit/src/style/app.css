@@ -57,13 +57,13 @@
     border-radius: 2px;
     --_hov-color: hsl(from canvasText h s l / 15%);
 
-    &.hov:hover {
+    &:where(.hov:hover) {
       @media (any-hover: hover) {
         background-color: var(--_hov-color);
       }
     }
 
-    &.foc:focus-visible {
+    &:where(.foc:focus-visible) {
       background-color: var(--_hov-color);
     }
   }
