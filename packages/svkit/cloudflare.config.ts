@@ -13,6 +13,7 @@ export default defineConfig({
     },
     workersDev: true,
     previewUrls: false,
+    domains: [],
     env: {
       TEMPLATE_DO: bindings.durableObject({
         worker: workerConfig,
