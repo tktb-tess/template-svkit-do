@@ -3,17 +3,18 @@
 </script>
 
 <h2>Memo list</h2>
+
 <svelte:boundary>
   <ul class="memo-list">
     {#each await getAllMemos() as memo (memo.memoid)}
       <li class="memo-item">
         <form class="del-btn" {...deleteMemo}>
           <input {...deleteMemo.fields.memoid.as('hidden', memo.memoid)} />
-          <button>Delete</button>
+          <button class="btn-theme-1 hov foc">Delete</button>
         </form>
         <h2>{memo.title}</h2>
         <p>Category: {memo.category}</p>
-        <p>{memo.text}</p>
+        <pre>{memo.text}</pre>
       </li>
     {/each}
   </ul>
@@ -21,7 +22,7 @@
   {#snippet pending()}
     <p>loading...</p>
   {/snippet}
-  {#snippet failed(err, reset)}
+  {#snippet failed(err: unknown, reset: () => void)}
     <p>{err instanceof Error ? err.message : 'Error: unidentified'}</p>
     <button type="button" onclick={() => reset()}>Reset</button>
   {/snippet}
@@ -50,6 +51,11 @@
     .del-btn {
       display: flex;
       justify-content: safe flex-end;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      font-family: monospace;
     }
   }
 </style>

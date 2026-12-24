@@ -12,15 +12,15 @@
   {/each}
   <h3>Category</h3>
   <div class="category">
-    <label>
+    <label class="btn-theme-1 hov">
       <input class="sr-only" {...addMemo.fields.category.as('radio', 'todo', true)} />
       Todo
     </label>
-    <label>
+    <label class="btn-theme-1 hov">
       <input class="sr-only" {...addMemo.fields.category.as('radio', 'info')} />
       Info
     </label>
-    <label>
+    <label class="btn-theme-1 hov">
       <input class="sr-only" {...addMemo.fields.category.as('radio', 'caution')} />
       Caution
     </label>
@@ -35,7 +35,7 @@
   {#each addMemo.fields.text.issues() as issue}
     <p class="issue">{issue.message}</p>
   {/each}
-  <button class="add-btn">Add</button>
+  <button class="btn-theme-1 hov">Add</button>
 </form>
 
 <style>
@@ -61,17 +61,8 @@
 
       > label {
         display: block;
-        border: solid 1px var(--color-border);
         position: relative;
         min-inline-size: 0;
-        padding-inline: 0.5rem;
-        cursor: pointer;
-
-        @media (any-hover: hover) {
-          &:hover {
-            background-color: hsl(from canvasText h s l / 15%);
-          }
-        }
       }
 
       > label > input {

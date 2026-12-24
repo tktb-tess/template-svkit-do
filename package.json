@@ -7,7 +7,7 @@
     "do": "pnpm -F @template-svkit-do/do",
     "svkit": "pnpm -F @template-svkit-do/svkit",
     "schema": "pnpm -F @template-svkit-do/schema",
-    "tgen": "pnpm do tgen && pnpm svkit tgen",
+    "tgen": "pnpm do tgen && pnpm svkit sync",
     "build": "pnpm do build && pnpm svkit build",
     "lint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 vp lint --type-aware --type-check"
   },

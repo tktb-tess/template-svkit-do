@@ -32,23 +32,6 @@
     font-size: 1rem;
     line-height: 1.5;
   }
-
-  button {
-    padding: 0 0.5rem;
-    cursor: pointer;
-
-    @media (any-hover: hover) {
-      &:hover {
-        color: canvas;
-        background-color: canvasText;
-      }
-    }
-
-    &:focus-visible {
-      color: canvas;
-      background-color: canvasText;
-    }
-  }
 }
 
 @layer components {
@@ -63,5 +46,25 @@
     overflow: clip !important;
     clip-path: inset(50%) !important;
     outline: none !important;
+  }
+
+  .btn-theme-1 {
+    padding: 0 0.5rem;
+    cursor: pointer;
+    color: canvasText;
+    background-color: transparent;
+    border: solid 1px var(--color-border);
+    border-radius: 2px;
+    --_hov-color: hsl(from canvasText h s l / 15%);
+
+    &.hov:hover {
+      @media (any-hover: hover) {
+        background-color: var(--_hov-color);
+      }
+    }
+
+    &.foc:focus-visible {
+      background-color: var(--_hov-color);
+    }
   }
 }

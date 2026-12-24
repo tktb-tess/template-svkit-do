@@ -14,3 +14,14 @@ h6 {
   font-size: revert;
   margin: unset;
 }
+
+textarea,
+input:where(:not([type]), [type='text'], [type='number']) {
+  font-family: monospace;
+}
+
+button,
+input:where([type='button'], [type='reset'], [type='submit']) {
+  appearance: none;
+  font-family: unset;
+}
