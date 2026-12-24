@@ -1,7 +1,6 @@
 import * as v from 'valibot';
 
 const Category = v.union([v.literal('todo'), v.literal('info'), v.literal('caution')]);
-
 type Category = v.InferOutput<typeof Category>;
 
 const Memo = v.object({
@@ -9,7 +8,6 @@ const Memo = v.object({
   category: Category,
   text: v.pipe(v.string(), v.nonEmpty(), v.maxLength(10000)),
 });
-
 type Memo = v.InferOutput<typeof Memo>;
 
 const __BRAND_ID: unique symbol = Symbol('ID');
@@ -22,7 +20,6 @@ const MemoWithCreatedAtAndID = v.object({
   created_at: v.pipe(v.string(), v.isoTimestamp()),
   memoid: ID,
 });
-
 type MemoWithCreatedAtAndID = v.InferOutput<typeof MemoWithCreatedAtAndID>;
 
 export { Category, Memo, MemoWithCreatedAtAndID, ID };

@@ -14,7 +14,6 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "cf": "catalog:",
-    "kiso.css": "^1.2.5",
     "type-fest": "catalog:",
     "typescript": "catalog:",
     "valibot": "catalog:",

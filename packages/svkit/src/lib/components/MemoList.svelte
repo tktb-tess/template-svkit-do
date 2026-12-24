@@ -7,7 +7,10 @@
   <ul class="memo-list">
     {#each await getAllMemos() as memo (memo.memoid)}
       <li class="memo-item">
-        <button type="button" onclick={() => deleteMemo(memo.memoid)}> Delete </button>
+        <form class="del-btn" {...deleteMemo}>
+          <input {...deleteMemo.fields.memoid.as('hidden', memo.memoid)} />
+          <button>Delete</button>
+        </form>
         <h2>{memo.title}</h2>
         <p>Category: {memo.category}</p>
         <p>{memo.text}</p>
@@ -42,10 +45,11 @@
       gap: 0.25rem;
       border-radius: 0.25rem;
       padding: 2rem 1rem;
+    }
 
-      > button {
-        justify-self: safe flex-end;
-      }
+    .del-btn {
+      display: flex;
+      justify-content: safe flex-end;
     }
   }
 </style>

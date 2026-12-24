@@ -11,14 +11,15 @@ export default defineConfig({
       traces: { enabled: true },
       issues: { enabled: true },
     },
-    workersDev: true,
+    workersDev: false,
     previewUrls: false,
+    domains: ['template-svkit-do.tktb-tess.dev'],
     env: {
       TEMPLATE_DO: bindings.durableObject({
         worker: workerConfig,
         exportName: 'TemplateDO',
       }),
-      APP_NAME: bindings.text('template-svkit-do'),
+      APP_NAME: bindings.text('SvelteKit + Durable Objects'),
     },
   },
 });

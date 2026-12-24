@@ -218,9 +218,6 @@ importers:
       cf:
         specifier: 'catalog:'
         version: 1.2.0(@types/node@26.6.12)
-      kiso.css:
-        specifier: ^1.2.5
-        version: 1.2.5
       type-fest:
         specifier: 'catalog:'
         version: 6.0.3
@@ -299,6 +296,9 @@ importers:
       cf:
         specifier: 'catalog:'
         version: 1.2.0(@types/node@26.6.12)
+      kiso.css:
+        specifier: ^1.2.5
+        version: 1.2.5
       svelte:
         specifier: ^5.62.0
         version: 5.62.0
