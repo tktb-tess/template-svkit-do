@@ -6,7 +6,8 @@
 
 <svelte:boundary>
   <ul class="memo-list">
-    {#each await getAllMemos() as memo (memo.memoid)}
+    {#each await getAllMemos() as memo}
+      <pre>{memo.memoid}</pre>
       <li class="memo-item">
         <form class="del-btn" {...deleteMemo}>
           <input {...deleteMemo.fields.memoid.as('hidden', memo.memoid)} />
