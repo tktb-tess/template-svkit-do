@@ -23,7 +23,7 @@
   {#snippet pending()}
     <p>loading...</p>
   {/snippet}
-  {#snippet failed(err: unknown, reset: () => void)}
+  {#snippet failed(err, reset)}
     <p>{err instanceof Error ? err.message : 'Error: unidentified'}</p>
     <button type="button" onclick={() => reset()}>Reset</button>
   {/snippet}
