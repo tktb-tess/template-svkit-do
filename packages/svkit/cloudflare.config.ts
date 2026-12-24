@@ -11,9 +11,8 @@ export default defineConfig({
       traces: { enabled: true },
       issues: { enabled: true },
     },
-    workersDev: false,
+    workersDev: true,
     previewUrls: false,
-    domains: ['template-svkit-do.tktb-tess.dev'],
     env: {
       TEMPLATE_DO: bindings.durableObject({
         worker: workerConfig,
