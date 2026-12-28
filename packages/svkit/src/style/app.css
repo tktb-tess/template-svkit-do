@@ -8,7 +8,8 @@
     --font-feature: 'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
 
     --color-border: hsl(from canvasText h s l / 30%);
-    --color-side: light-dark(hsl(225 60 95), hsl(225 40 15));
+    --color-side: light-dark(oklch(95% 0.0245 290), oklch(25% 0.085 290));
+    --color-btn: light-dark(oklch(30% 0.14 290), oklch(88% 0.062 290));
   }
 }
 
@@ -51,20 +52,24 @@
   .btn-theme-1 {
     padding: 0 0.5rem;
     cursor: pointer;
-    color: canvasText;
-    background-color: transparent;
-    border: solid 1px var(--color-border);
+    color: canvas;
+    background-color: var(--color-btn);
+    border: solid 1px var(--color-btn);
     border-radius: 2px;
-    --_hov-color: hsl(from canvasText h s l / 15%);
+    transition-property: color, background-color;
+    transition-timing-function: ease-in-out;
+    transition-duration: 80ms;
 
     &:where(.hov:hover) {
       @media (any-hover: hover) {
-        background-color: var(--_hov-color);
+        background-color: canvas;
+        color: var(--color-btn);
       }
     }
 
     &:where(.foc:focus-visible) {
-      background-color: var(--_hov-color);
+      background-color: canvas;
+      color: var(--color-btn);
     }
   }
 }

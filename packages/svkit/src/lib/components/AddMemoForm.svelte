@@ -35,7 +35,7 @@
   {#each addMemo.fields.text.issues() as issue}
     <p class="issue">{issue.message}</p>
   {/each}
-  <button class="btn-theme-1 hov">Add</button>
+  <button class="btn-theme-1 hov foc">Add</button>
 </form>
 
 <style>
@@ -70,8 +70,8 @@
       }
 
       > label:has(> input:checked) {
-        background-color: canvasText;
-        color: canvas;
+        background-color: canvas;
+        color: var(--color-btn);
       }
 
       > label:has(> input:focus-visible) {

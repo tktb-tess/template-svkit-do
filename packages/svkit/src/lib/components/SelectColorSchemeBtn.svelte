@@ -50,8 +50,8 @@
     }
 
     label:has(> input:checked) {
-      background-color: canvasText;
-      color: canvas;
+      background-color: canvas;
+      color: var(--color-btn);
     }
 
     label:has(> input:focus-visible) {
