@@ -3,6 +3,13 @@ import type { ReadonlyDeep } from 'type-fest';
 import { Category, MemoWithCreatedAtAndID, ID } from '@template-svkit-do/schema';
 import * as v from 'valibot';
 
+const formatError = <T1, T extends v.BaseIssue<T1>>(issues: [T, ...T[]]) => {
+  return {
+    issues,
+    message: new v.ValiError(issues).message,
+  };
+};
+
 export class TemplateDO extends DurableObject<Env> {
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -29,13 +36,27 @@ export class TemplateDO extends DurableObject<Env> {
           return res.output;
         }
 
-        console.error(res.issues);
+        console.error(formatError(res.issues));
         return null;
       })
       .filter((m) => m != null);
 
     console.log({ memos: filtered, message: 'memos' });
     return filtered;
+  }
+
+  getMemo(memoid: ID): ReadonlyDeep<MemoWithCreatedAtAndID> | null {
+    console.log('called getMemo()');
+    const memo = this.ctx.storage.sql.exec(`SELECT * FROM memos WHERE memoid = ?;`, memoid).one();
+    const res = v.safeParse(MemoWithCreatedAtAndID, memo);
+
+    if (res.success) {
+      console.log({ message: 'gotten memo', memo: res.output });
+      return res.output;
+    }
+
+    console.error({ message: 'failed to get memo', issues: res.issues });
+    return null;
   }
 
   addMemo(title: string, category: Category, text: string): ID | null {
@@ -65,6 +86,7 @@ export class TemplateDO extends DurableObject<Env> {
     console.error({
       message: 'failed to get memoid',
       memo: { title, category, text, created_at },
+      error: formatError(res.issues),
     });
     return null;
   }
@@ -92,7 +114,7 @@ export class TemplateDO extends DurableObject<Env> {
           return res.output;
         }
 
-        console.error(res.issues);
+        console.error(formatError(res.issues));
         return null;
       })
       .filter((m) => m != null);
@@ -103,4 +125,11 @@ export class TemplateDO extends DurableObject<Env> {
   }
 }
 
-export default {} satisfies ExportedHandler<Env>;
+export default {
+  async fetch(req) {
+    const url = new URL(req.url);
+    const { origin, pathname, searchParams: s } = url;
+    const searchParams = Object.fromEntries(s);
+    return Response.json({ message: 'Hallo Welt!', origin, pathname, searchParams });
+  },
+} satisfies ExportedHandler<Env>;

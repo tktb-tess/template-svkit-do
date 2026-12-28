@@ -8,18 +8,16 @@ export default defineConfig({
     compatibilityFlags: ['nodejs_compat'],
     observability: {
       logs: { enabled: true },
-      traces: { enabled: true },
       issues: { enabled: true },
     },
     workersDev: true,
     previewUrls: false,
-    domains: [],
     env: {
+      APP_NAME: bindings.text('SvelteKit + Durable Objects'),
       TEMPLATE_DO: bindings.durableObject({
         worker: workerConfig,
         exportName: 'TemplateDO',
       }),
-      APP_NAME: bindings.text('SvelteKit + Durable Objects'),
     },
   },
 });

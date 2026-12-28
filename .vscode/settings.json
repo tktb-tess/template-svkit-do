@@ -11,17 +11,7 @@
   "[typescriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
   "[svelte]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
   "[markdown]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[css]": {
-    "editor.suggest.insertMode": "replace",
-    "editor.defaultFormatter": "oxc.oxc-vscode"
-  },
-  "[json]": {
-    "editor.quickSuggestions": { "strings": true },
-    "editor.suggest.insertMode": "replace",
-    "editor.defaultFormatter": "oxc.oxc-vscode"
-  },
-  "[html]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
-  }
+  "[css]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[html]": { "editor.defaultFormatter": "oxc.oxc-vscode" }
   // "js/ts.tsdk.path": "node_modules/typescript"
 }

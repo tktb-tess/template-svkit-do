@@ -8,7 +8,6 @@ export const workerConfig = defineWorker({
   compatibilityFlags: ['nodejs_compat'],
   observability: {
     logs: { enabled: true },
-    traces: { enabled: true },
     issues: { enabled: true },
   },
   workersDev: false,

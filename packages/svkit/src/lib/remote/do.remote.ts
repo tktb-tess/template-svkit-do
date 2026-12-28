@@ -15,11 +15,11 @@ export const addMemo = form(Memo, async (memo) => {
   const stub = getStub();
   const { title, text, category } = memo;
   await stub.addMemo(title, category, text);
-  getAllMemos().refresh();
+  void getAllMemos().refresh();
 });
 
 export const deleteMemo = form(v.object({ memoid: ID }), async (o) => {
   const stub = getStub();
   await stub.deleteMemo(o.memoid);
-  getAllMemos().refresh();
+  void getAllMemos().refresh();
 });

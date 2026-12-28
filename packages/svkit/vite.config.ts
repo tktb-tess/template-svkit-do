@@ -5,11 +5,14 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 export default defineConfig(() => {
   const svPlugin = sveltekit({
     adapter: cloudflare(),
+    experimental: { remoteFunctions: true },
+    paths: {
+      origin: 'https://template-svkit-do.akane-tkotova.workers.dev',
+    },
     compilerOptions: {
       runes: (o) => (o.filename.split(/[/\\]/).includes('node_modules') ? undefined : true),
       experimental: { async: true },
     },
-    experimental: { remoteFunctions: true },
   });
 
   return {
